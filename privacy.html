@@ -58,6 +58,7 @@
   .diensten div{grid-template-columns:1fr;gap:2px}
 }
 </style>
+<link rel="stylesheet" href="chat.css">
 </head>
 <body>
 
@@ -111,6 +112,7 @@
       <p>We gebruiken dit om de demo te laten werken en om Hugo te verbeteren. Door gesprekken terug te luisteren, horen we waar hij een vraag verkeerd verstond of beter had kunnen antwoorden.</p>
       <p>We doen dit op basis van je toestemming: je start het gesprek zelf, en bij de demo staat dat het wordt opgenomen. Je kunt op elk moment ophangen. Wil je dat je opname eerder wordt verwijderd, mail dan naar <a href="mailto:hugo@hugoai.nl">hugo@hugoai.nl</a>.</p>
       <p>Autobedrijf Lindehof, Restaurant Hazelhof en Kapsalon De Vlecht zijn verzonnen zaken. Je hoeft dus geen echte gegevens te geven, zoals je naam, telefoonnummer, kenteken of allergieën.</p>
+      <p id="sitechat">Rechtsonder op deze site kun je ook met Hugo chatten over HugoAI, en in de live demo kun je chatten met de voorbeeldzaken. Die berichten gaan naar het taalmodel om een antwoord te maken; we bewaren ze niet. Vraag je via die chat een demo aan, dan krijgt Hugo Jonas je naam, je zaak en je e-mailadres per mail, zodat hij contact met je kan opnemen.</p>
       <p id="chat">Op een persoonlijke demopagina kun je ook met Hugo chatten. Van zo'n chat bewaren we de berichten, de antwoordknoppen die je zag en een korte samenvatting van wat er besproken is. Je IP-adres bewaren we daar niet bij. We gebruiken dit om de demo te laten werken en om Hugo te verbeteren. Na 30 dagen wordt de chat automatisch verwijderd.</p>
     </div>
   </div>
@@ -273,5 +275,7 @@
   } catch (e) {}
 })();
 </script>
+<script>window.HUGO_CHAT_AVATAR = "hugo-avatar.svg"; window.HUGO_CHAT_PRIVACY = "privacy.html#sitechat";</script>
+<script src="chat.js" defer></script>
 </body>
 </html>

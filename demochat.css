@@ -1,0 +1,53 @@
+/* chatdemo in de telefoon van "Live demo" */
+.dc-wissel{position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:30;display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--card)}
+.dc-wissel button{font:inherit;font-size:15px;font-weight:500;padding:8px 18px;border:0;background:none;color:var(--ink);cursor:pointer}
+.dc-wissel button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dc-wissel button:focus-visible{outline:2px solid var(--petrol);outline-offset:-4px}
+#podium{height:700px}
+#podium .tel{top:82px}
+.dc-chat{display:none;flex:1;min-height:0;flex-direction:column;font-family:'Hanken Grotesk',sans-serif}
+.dc-aan .dc-chat{display:flex}
+.dc-aan .tel-lock{display:none}
+.dc-kop{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid rgba(22,25,26,.09)}
+.dc-kop img{width:38px;height:38px;border-radius:50%;flex-shrink:0}
+.dc-kop strong{display:block;font-size:15.5px;font-weight:600;line-height:1.25;color:#16191a}
+.dc-kop small{display:block;font-size:13px;line-height:1.25;color:#6f7a78}
+.dc-stroom{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;overscroll-behavior:contain;scrollbar-width:none}
+.dc-stroom::-webkit-scrollbar{display:none}
+.dc-stroom p{max-width:86%;margin:0;padding:8px 12px;border-radius:14px;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere;color:#16191a}
+.dc-stroom p.h{align-self:flex-start;background:rgba(255,255,255,.85)}
+.dc-stroom p.k{align-self:flex-end;background:var(--petrol);color:#fff}
+.dc-stroom p.wacht{color:#6f7a78}
+.dc-chat form{display:flex;align-items:center;margin:0 12px 20px;border:1px solid rgba(22,25,26,.12);border-radius:16px;background:rgba(255,255,255,.85);flex-shrink:0}
+.dc-chat form:focus-within{border-color:var(--ink)}
+.dc-chat input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;padding:10px 0 10px 14px;outline:none;color:#16191a}
+.dc-chat form button{border:0;background:none;padding:8px 12px;cursor:pointer;color:#16191a}
+.dc-chat form button:disabled{opacity:.35;cursor:default}
+.dc-chat svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* na de chat (persoonlijke demopagina): samenvatting met de hele chat eronder */
+.demo .podium.dc-na{height:auto;min-height:700px;padding:56px 0 28px}
+.dc-hele{border-top:1px solid var(--line);padding:14px 22px 18px}
+.dc-hele > span{display:block;font-size:13px;color:var(--soft);margin-bottom:8px}
+.dc-lijst{max-height:180px;overflow-y:auto;overscroll-behavior:contain}
+.dc-lijst p{display:grid;grid-template-columns:52px minmax(0,1fr);margin:0 0 7px;font-size:14px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.dc-lijst b{font-weight:600;color:var(--soft)}
+.dc-lijst:focus-visible{outline:2px solid var(--petrol);outline-offset:2px}
+@media (max-width:720px){.demo .podium.dc-na{min-height:520px;padding-top:64px}}
+.dc-bekijk{align-self:center;flex-shrink:0;margin-top:4px;font:500 13.5px 'Hanken Grotesk',sans-serif;padding:7px 14px;border-radius:999px;border:1px solid rgba(22,25,26,.18);background:#fff;color:var(--ink);cursor:pointer}
+.dc-bekijk:hover{border-color:var(--ink)}
+.dc-bekijk:focus-visible{outline:2px solid var(--petrol);outline-offset:2px}
+.dc-na-knoppen{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.dc-keuzes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex-shrink:0}
+.dc-keuzes button{font:500 13.5px 'Hanken Grotesk',sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--petrol);background:rgba(255,255,255,.85);color:var(--petrol);cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.dc-keuzes button:hover{background:var(--petrol);color:#fff}
+.dc-keuzes button:focus-visible{outline:2px solid var(--petrol);outline-offset:2px}
+.dc-keuzes button.anders{border:1px dashed #9aa5a2;color:#6f7a78;background:transparent;display:inline-flex;align-items:center;gap:5px}
+.dc-keuzes button.anders svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dc-keuzes button.anders:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+.dc-keuzes[hidden]{display:none}
+.dc-chat form.vol{border-color:var(--petrol)}
+.dc-chat form.vol button[type=submit]{background:var(--petrol);color:#fff;border-radius:50%;width:34px;height:34px;padding:0;margin-right:4px;display:grid;place-items:center}
+.dc-chat form .dc-wis{color:#9aa5a2;font-size:15px;padding:0 4px}
+.dc-chat form .dc-wis[hidden]{display:none}
+.dc-terug{align-self:flex-start;flex-shrink:0;margin:0 14px 6px;padding:0;border:0;background:none;cursor:pointer;font:500 12.5px 'Hanken Grotesk',sans-serif;color:var(--petrol);text-decoration:underline;text-underline-offset:3px}
+.dc-terug[hidden]{display:none}

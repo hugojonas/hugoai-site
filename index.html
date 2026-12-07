@@ -41,6 +41,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="demochat.css">
+<style>
+.prijs{font-family:'Source Serif 4',serif!important;font-size:54px!important;letter-spacing:-.03em;line-height:1;color:var(--ink)!important;margin-top:20px!important}
+.prijs small{font-family:'Hanken Grotesk',sans-serif;font-size:16px;letter-spacing:0;color:var(--soft);margin-left:9px}
+.prijs-n{color:var(--ink)!important;font-size:18px!important}
+.met{border-top:1px solid var(--line);padding-top:12px;font-size:16px!important}.met b{color:var(--ink);font-weight:600}
+.alleen{margin-top:48px;border-top:1px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;align-items:end}
+.alleen p{font-size:15.5px;color:var(--soft)}.alleen .prijs-n{margin-bottom:8px}
+.vragen{margin-top:56px;max-width:760px;border-bottom:1px solid var(--line)}
+.vragen details{border-top:1px solid var(--line)}
+.vragen summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:18px;font-weight:600;color:var(--ink)}
+.vragen summary::-webkit-details-marker{display:none}
+.vragen summary::after{content:"+";font-size:24px;font-weight:400;line-height:1;color:var(--soft);transition:transform .2s}
+.vragen details[open] summary::after{transform:rotate(45deg)}
+.vragen details p{padding:0 0 18px;font-size:16.5px;color:var(--soft);max-width:620px}
+@media(max-width:720px){.alleen{grid-template-columns:1fr}.alleen{row-gap:14px}}
+</style>
 </head>
 <body>
 
@@ -51,6 +69,7 @@
       <a href="#demo">Live demo</a>
       <a href="#samenvatting">Wat je krijgt</a>
       <a href="#zaken">Voor jouw zaak</a>
+      <a href="#prijzen">Prijzen</a>
     </nav>
     <div class="nav-rechts">
       <a class="knop knop-rand" href="#aanvragen">Demo aanvragen</a>
@@ -176,13 +195,32 @@
 </section>
 
 <!-- ============ aanvragen ============ -->
+<!-- ============ prijzen ============ -->
+<section class="zaken" id="prijzen">
+  <div class="wrap">
+    <div class="kop in">
+      <span class="mono">[ Prijzen ]</span>
+      <h2>Vaste prijs per maand.</h2>
+      <p>Kies alleen de telefoon, alleen de webchat of beide samen. Bij de telefoon krijg je na elk gesprek een samenvatting. Een gratis proefweek kan in overleg.</p>
+    </div>
+    <div class="zaken-rij"><div class="zaak in"><span class="mono">Telefoon klein</span><p class="prijs">€79<small>per maand</small></p><p class="prijs-n">100 telefoongesprekken per maand</p><p>Ongeveer 5 per werkdag.</p><p class="met">Samen met webchat <b>€89</b></p><a class="bel-zaak" href="#aanvragen">Demo aanvragen →</a></div><div class="zaak in"><span class="mono">Telefoon middel</span><p class="prijs">€129<small>per maand</small></p><p class="prijs-n">250 telefoongesprekken per maand</p><p>Ongeveer 12 per werkdag.</p><p class="met">Samen met webchat <b>€139</b></p><a class="bel-zaak" href="#aanvragen">Demo aanvragen →</a></div><div class="zaak in"><span class="mono">Telefoon groot</span><p class="prijs">€199<small>per maand</small></p><p class="prijs-n">500 telefoongesprekken per maand</p><p>Ongeveer 23 per werkdag.</p><p class="met">Samen met webchat <b>€209</b></p><a class="bel-zaak" href="#aanvragen">Demo aanvragen →</a></div></div>
+    <div class="alleen in"><div><span class="mono">Alleen webchat</span><p class="prijs">€29<small>per maand</small></p></div><div><p class="prijs-n">Tot 500 chats per maand op je eigen website</p><p>Beantwoordt vragen van bezoekers. Nog in voorbereiding.</p></div><a class="bel-zaak" href="mailto:hugo@hugoai.nl">Laat je interesse weten →</a></div>
+    <div class="vragen in">
+      <details><summary>Wat kost het om te beginnen?</summary><p>Eenmalig €49. Daarmee stellen we Hugo in voor jouw zaak.</p></details>
+      <details><summary>Zit ik ergens aan vast?</summary><p>Nee, je kunt elke maand opzeggen.</p></details>
+      <details><summary>En als er meer mensen bellen?</summary><p>Elk extra gesprek kost €0,50.</p></details>
+      <details><summary>Kan ik het eerst proberen?</summary><p>Ja. Binnen 2 werkdagen krijg je een demo met de naam van jouw zaak. Een gratis proefweek kan in overleg.</p></details>
+    </div>
+  </div>
+</section>
+
+
 <section id="aanvragen">
   <div class="wrap aanvraag-raster">
     <div class="kop in">
       <span class="mono">[ Demo aanvragen ]</span>
       <h2>Hoor Hugo met de naam van jouw zaak.</h2>
       <p>Laat je gegevens achter. We stellen een demo samen met de naam, openingstijden en het aanbod van jouw zaak, en sturen je de link per e-mail.</p>
-      <p id="prijzen">De prijs stemmen we af op jouw zaak en het aantal gesprekken dat binnenkomt.</p>
     </div>
     <form class="form in" id="demoForm" novalidate>
       <div class="veld"><label for="f-naam">Je naam</label><input id="f-naam" name="naam" type="text" autocomplete="name" required></div>
@@ -509,5 +547,8 @@
   } catch (e) {}
 })();
 </script>
+<script>window.HUGO_CHAT_AVATAR = "hugo-avatar.svg"; window.HUGO_CHAT_PRIVACY = "privacy.html#sitechat";</script>
+<script src="chat.js" defer></script>
+<script src="demochat.js" defer></script>
 </body>
 </html>
